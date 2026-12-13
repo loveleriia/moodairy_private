@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="107 90 1054 1054">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#26075a"/><stop offset=".5" stop-color="#160540"/><stop offset="1" stop-color="#1a0548"/>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="1144">
+      <stop offset="0" stop-color="#0e0916"/><stop offset=".09" stop-color="#0e0916"/><stop offset=".55" stop-color="#140d20"/><stop offset="1" stop-color="#1e1231"/>
     </linearGradient>
-    <radialGradient id="glowTL" cx=".3" cy=".08" r=".55"><stop offset="0" stop-color="#3d0c8e" stop-opacity=".75"/><stop offset="1" stop-color="#3d0c8e" stop-opacity="0"/></radialGradient>
-    <radialGradient id="glowBR" cx=".6" cy=".88" r=".35"><stop offset="0" stop-color="#32097a" stop-opacity=".7"/><stop offset="1" stop-color="#32097a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowTL" cx=".3" cy=".08" r=".55"><stop offset="0" stop-color="#b897ff" stop-opacity=".07"/><stop offset="1" stop-color="#b897ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowBR" cx=".6" cy=".88" r=".35"><stop offset="0" stop-color="#b897ff" stop-opacity="0"/><stop offset="1" stop-color="#b897ff" stop-opacity="0"/></radialGradient>
     <clipPath id="cloud">
       <ellipse cx="516" cy="673" rx="251" ry="163"/>
       <ellipse cx="674" cy="524" rx="211" ry="158"/>
@@ -12,35 +12,35 @@
       <rect x="516" y="600" width="336" height="236"/>
     </clipPath>
     <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#9a6ee8"/><stop offset=".5" stop-color="#7032d8"/><stop offset="1" stop-color="#b85cf4"/>
+      <stop offset="0" stop-color="#c7aeff"/><stop offset=".5" stop-color="#a07cff"/><stop offset="1" stop-color="#c0a0ff"/>
     </linearGradient>
     <linearGradient id="topLight" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#d7b4fb" stop-opacity=".85"/><stop offset="1" stop-color="#8a58e6" stop-opacity="0"/>
+      <stop offset="0" stop-color="#ebe0ff" stop-opacity=".85"/><stop offset="1" stop-color="#a183f0" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="leftLight" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e6d4ff" stop-opacity=".6"/><stop offset=".5" stop-color="#e6d4ff" stop-opacity="0"/>
+      <stop offset="0" stop-color="#f3ecff" stop-opacity=".55"/><stop offset=".5" stop-color="#f3ecff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="rightLight" x1="0" y1="0" x2="1" y2="0">
-      <stop offset=".55" stop-color="#d27cff" stop-opacity="0"/><stop offset="1" stop-color="#da7cff" stop-opacity=".65"/>
+      <stop offset=".55" stop-color="#d9c8ff" stop-opacity="0"/><stop offset="1" stop-color="#ddcdff" stop-opacity=".55"/>
     </linearGradient>
-    <linearGradient id="rightShade" gradientUnits="userSpaceOnUse" x1="400" y1="0" x2="640" y2="0"><stop offset="0" stop-color="#34088f" stop-opacity="0"/><stop offset="1" stop-color="#34088f" stop-opacity=".34"/></linearGradient>
-    <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="905" y1="0" x2="386" y2="0"><stop offset="0" stop-color="#f1e2ff"/><stop offset=".75" stop-color="#f1e2ff"/><stop offset="1" stop-color="#f1e2ff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="fadeD" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="645"><stop offset="0" stop-color="#f1e2ff" stop-opacity=".35"/><stop offset="1" stop-color="#f1e2ff" stop-opacity="0"/></linearGradient>
-    <filter id="inner" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="e"/><feFlood flood-color="#f2e2ff" flood-opacity=".85"/><feComposite in2="e" operator="in"/></filter>
+    <linearGradient id="rightShade" gradientUnits="userSpaceOnUse" x1="400" y1="0" x2="640" y2="0"><stop offset="0" stop-color="#3d2380" stop-opacity="0"/><stop offset="1" stop-color="#3d2380" stop-opacity=".28"/></linearGradient>
+    <linearGradient id="fadeL" gradientUnits="userSpaceOnUse" x1="905" y1="0" x2="386" y2="0"><stop offset="0" stop-color="#f8f2ff"/><stop offset=".75" stop-color="#f8f2ff"/><stop offset="1" stop-color="#f8f2ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fadeD" gradientUnits="userSpaceOnUse" x1="0" y1="560" x2="0" y2="645"><stop offset="0" stop-color="#f8f2ff" stop-opacity=".35"/><stop offset="1" stop-color="#f8f2ff" stop-opacity="0"/></linearGradient>
+    <filter id="inner" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="e"/><feFlood flood-color="#f8f2ff" flood-opacity=".85"/><feComposite in2="e" operator="in"/></filter>
     <filter id="soft" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="20"/></filter>
   </defs>
   <rect width="1254" height="1254" fill="url(#bg)"/>
   <rect width="1254" height="1254" fill="url(#glowTL)"/>
   <rect width="1254" height="1254" fill="url(#glowBR)"/>
-  <ellipse cx="640" cy="852" rx="300" ry="20" fill="#08011c" opacity=".75" filter="url(#soft)"/>
+  <ellipse cx="640" cy="852" rx="300" ry="20" fill="#000000" opacity=".7" filter="url(#soft)"/>
   <g clip-path="url(#cloud)">
     <rect width="1254" height="1254" fill="url(#base)"/>
     <ellipse cx="674" cy="524" rx="211" ry="158" fill="url(#topLight)"/>
-    <path d="M480 512C640 520 790 640 796 760C798 800 790 822 781 842L0 842V512Z" fill="#34088f" opacity=".4"/>
+    <path d="M480 512C640 520 790 640 796 760C798 800 790 822 781 842L0 842V512Z" fill="#3d2380" opacity=".32"/>
     <path d="M480 512C640 520 790 640 796 760C798 800 790 822 781 842L0 842V512Z" fill="url(#leftLight)"/>
     <path d="M905 541C830 556 700 610 620 676C560 726 450 752 386 752H200V900H1100V541Z" fill="url(#rightShade)"/>
     <rect width="1254" height="1254" fill="url(#rightLight)"/>
-    <g fill="none" stroke="#f1e2ff" stroke-width="3" stroke-opacity=".38">
+    <g fill="none" stroke="#f8f2ff" stroke-width="3" stroke-opacity=".38">
       <path d="M480 512C640 520 790 640 796 760C798 800 790 822 781 842"/>
       <path d="M905 541C830 556 700 610 620 676C560 726 450 752 386 752" stroke="url(#fadeL)"/>
       <ellipse cx="674" cy="524" rx="211" ry="158" stroke="url(#fadeD)" stroke-opacity="1"/>

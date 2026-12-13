@@ -75,14 +75,14 @@
 :root:not([data-theme="light"]) .dtab{background:rgba(232,214,255,.05);border-color:rgba(232,214,255,.06)}
 :root:not([data-theme="light"]) .dtab.on{background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--p) 16%,transparent),transparent 70%),#251b37;border-color:var(--acc);box-shadow:0 0 22px -8px color-mix(in srgb,var(--acc) 60%,transparent)}
 :root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .wk{background:linear-gradient(180deg,#1f1730,#19122a);border-color:rgba(232,214,255,.09)}
-:root:not([data-theme="light"]) .plus,:root:not([data-theme="light"]) .arrow{box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 24px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
+:root:not([data-theme="light"]) .plus{box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 24px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
 :root:not([data-theme="light"]) .btn:not(.ghost):not(.danger),:root:not([data-theme="light"]) .hsave{box-shadow:0 10px 24px -12px color-mix(in srgb,var(--acc) 85%,transparent)}
 :root:not([data-theme="light"]) nav.tabs button.on{background:rgba(184,151,255,.16)}
 :root:not([data-theme="light"]) .f{box-shadow:0 0 0 1px rgba(232,214,255,.07),var(--shadow-s)}
 :root:not([data-theme="light"]) :where(.chip){background:rgba(232,214,255,.09)}
 :root:not([data-theme="light"]) .chip.on,:root:not([data-theme="light"]) .emo .chip.on{background:var(--acc);box-shadow:0 0 16px -4px color-mix(in srgb,var(--acc) 75%,transparent)}
 :root:not([data-theme="light"]) .segc button.on{background:#33264a}
-:root:not([data-theme="light"]) .dsb.on{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--p) 34%,transparent),transparent 75%),#2c2140;color:#fff;box-shadow:inset 0 0 0 2px var(--p),0 0 22px -6px color-mix(in srgb,var(--p) 80%,transparent)}
+:root:not([data-theme="light"]) .dsb.on{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)}
 :root:not([data-theme="light"]) .dsb:not(.on){opacity:.42}
 :root:not([data-theme="light"]) .etab.on{background:#3a2b55;color:var(--ink)}
 }
@@ -99,14 +99,14 @@
 :root[data-theme="dark"] .dtab{background:rgba(232,214,255,.05);border-color:rgba(232,214,255,.06)}
 :root[data-theme="dark"] .dtab.on{background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--p) 16%,transparent),transparent 70%),#251b37;border-color:var(--acc);box-shadow:0 0 22px -8px color-mix(in srgb,var(--acc) 60%,transparent)}
 :root[data-theme="dark"] .card,:root[data-theme="dark"] .wk{background:linear-gradient(180deg,#1f1730,#19122a);border-color:rgba(232,214,255,.09)}
-:root[data-theme="dark"] .plus,:root[data-theme="dark"] .arrow{box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 24px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
+:root[data-theme="dark"] .plus{box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 24px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
 :root[data-theme="dark"] .btn:not(.ghost):not(.danger),:root[data-theme="dark"] .hsave{box-shadow:0 10px 24px -12px color-mix(in srgb,var(--acc) 85%,transparent)}
 :root[data-theme="dark"] nav.tabs button.on{background:rgba(184,151,255,.16)}
 :root[data-theme="dark"] .f{box-shadow:0 0 0 1px rgba(232,214,255,.07),var(--shadow-s)}
 :root[data-theme="dark"] :where(.chip){background:rgba(232,214,255,.09)}
 :root[data-theme="dark"] .chip.on,:root[data-theme="dark"] .emo .chip.on{background:var(--acc);box-shadow:0 0 16px -4px color-mix(in srgb,var(--acc) 75%,transparent)}
 :root[data-theme="dark"] .segc button.on{background:#33264a}
-:root[data-theme="dark"] .dsb.on{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--p) 34%,transparent),transparent 75%),#2c2140;color:#fff;box-shadow:inset 0 0 0 2px var(--p),0 0 22px -6px color-mix(in srgb,var(--p) 80%,transparent)}
+:root[data-theme="dark"] .dsb.on{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)}
 :root[data-theme="dark"] .dsb:not(.on){opacity:.42}
 :root[data-theme="dark"] .etab.on{background:#3a2b55;color:var(--ink)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -176,7 +176,7 @@ h1{font:700 46px/1 Caveat,'Comic Sans MS',cursive;letter-spacing:.01em;margin-to
 .dsb .n{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .dsb{transition:opacity .2s,background-color .2s,box-shadow .2s}
 .dsb:not(.on){opacity:.5}
-.dsb.on{background:color-mix(in srgb,var(--p) 55%,var(--solid));color:var(--ink);box-shadow:inset 0 0 0 2px var(--p),0 8px 20px -10px var(--p)}
+.dsb.on{background:var(--solid);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .dsel.grid{grid-auto-flow:row;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .dsb{justify-content:flex-start}
 .dcap{margin:8px 2px 0;text-align:center;font-size:14px;font-weight:900}.dcap.one{margin-top:12px;text-align:left;font-size:16px}
@@ -187,7 +187,7 @@ h1{font:700 46px/1 Caveat,'Comic Sans MS',cursive;letter-spacing:.01em;margin-to
 .dtab.on{background:var(--solid);border-color:var(--acc);box-shadow:var(--shadow-s)}
 .wk{margin-top:14px;padding:8px;border-radius:28px;background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow-s)}
 .mnav{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.arrow{flex:none;width:46px;height:46px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;box-shadow:0 8px 16px -8px var(--acc)}
+.arrow{flex:none;width:46px;height:46px;border-radius:50%;background:var(--soft2);color:var(--acc);display:grid;place-items:center}
 .arrow svg{width:22px;height:22px}
 .mname{flex:1;min-width:0;text-align:center;padding:4px;border-radius:18px}
 .mname b{display:inline-flex;align-items:center;gap:4px;font-size:18px;font-weight:900;line-height:1.2}

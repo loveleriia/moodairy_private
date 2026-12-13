@@ -76,7 +76,6 @@ h1,h2,h3,h4,p{margin:0}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .date{font-size:13px;color:var(--mut);font-weight:800}
 h1{font:700 46px/1 Caveat,'Comic Sans MS',cursive;letter-spacing:.01em;margin-top:2px}
-h1 .logo{width:38px;height:38px;margin-right:10px;border-radius:10px;vertical-align:-4px;box-shadow:0 6px 14px -6px rgba(40,20,80,.5)}
 .mut{color:var(--mut);font-size:13px;font-weight:700}
 
 /* облако-счётчик */
@@ -185,6 +184,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 
 /* нижнее меню */
 nav.tabs{position:fixed;z-index:5;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;border-radius:30px;background:var(--nav);box-shadow:0 14px 34px -10px rgba(60,30,90,.35)}
+nav.tabs::before{content:"";position:fixed;z-index:-1;inset:-80px 0;background:linear-gradient(165deg,var(--g1) 0%,var(--g2) 52%,var(--g3) 100%);-webkit-mask-image:linear-gradient(to top,#000 calc(162px + env(safe-area-inset-bottom)),transparent calc(190px + env(safe-area-inset-bottom)));mask-image:linear-gradient(to top,#000 calc(162px + env(safe-area-inset-bottom)),transparent calc(190px + env(safe-area-inset-bottom)));pointer-events:none}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px 7px;border-radius:24px;color:var(--mut);font-size:11.5px;font-weight:800}
 nav.tabs svg{width:24px;height:24px}
 nav.tabs button.on{background:var(--soft2);color:var(--acc)}
@@ -340,7 +340,13 @@ const DEF=[
   {k:'f4',label:'Что происходило',type:'long',ph:'Ситуация: где, с кем, что случилось'},
   {k:'f5',label:'О чём я думала',type:'long',ph:'Мысли, которые пришли'},
   {k:'f6',label:'Что в теле',type:'multi',opts:BODY},
-  {k:'f7',label:'Что я сделала или что помогло',type:'long',ph:'Как я с этим обошлась'}]}
+  {k:'f7',label:'Что я сделала или что помогло',type:'long',ph:'Как я с этим обошлась'}]},
+ {id:'thanks',name:'Дневник благодарности',emoji:'✨',color:3,fields:[
+  {k:'f1',label:'Время',type:'time'},
+  {k:'f2',label:'За что я благодарна сегодня',type:'long',ph:'Три вещи, даже совсем маленькие: тёплый чай, сообщение от подруги, солнце утром'},
+  {k:'f3',label:'Благодаря кому или чему это случилось',type:'long',ph:'Люди, я сама, случайность — что сделало это возможным'},
+  {k:'f4',label:'Что хорошего я сделала для себя',type:'long',ph:'Даже мелочь: легла пораньше, вышла погулять, попросила о помощи'},
+  {k:'f5',label:'Что я чувствую, когда об этом думаю',type:'emo',warm:1}]}
 ];
 const MN=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -468,7 +474,7 @@ function week(id){
 }
 function vHome(){
   const s=streak(),d=new Date(),dr=getDraft();setTimeout(()=>{S.prevS=s},0);
-  let h=`<header class="top"><div><div class="date">${cap(WDL[d.getDay()])}, ${d.getDate()} ${MG[d.getMonth()]}</div><h1><img class="logo" src="logo.svg" alt="" onerror="this.remove()">Состояние</h1></div></header>
+  let h=`<header class="top"><div><div class="date">${cap(WDL[d.getDay()])}, ${d.getDate()} ${MG[d.getMonth()]}</div><h1>Состояние</h1></div></header>
   <section class="hero" aria-label="${s} ${plural(s,P_DAY)} подряд с записями">
     <svg viewBox="0 0 320 140" aria-hidden="true"><rect x="16" y="66" width="288" height="70" rx="35"/><circle cx="104" cy="70" r="50"/><circle cx="190" cy="58" r="46"/><circle cx="252" cy="88" r="34"/><circle cx="62" cy="92" r="34"/></svg>
     <span class="tw" style="left:2px;top:22px">✦</span><span class="tw" style="right:0;top:6px">✧</span>
@@ -672,8 +678,9 @@ function fieldHtml(f,v){
     const cnt={};D.entries.forEach(x=>{const q=tpl(x.hw);if(q&&x.v)q.fields.forEach(g=>{if(g.type==='emo'&&Array.isArray(x.v[g.k]))x.v[g.k].forEach(o=>cnt[o]=(cnt[o]||0)+1)})});
     const fr=Object.keys(cnt).filter(o=>cnt[o]>=2).sort((a,b)=>cnt[b]-cnt[a]).slice(0,6);
     const other=sel.filter(o=>!EMO_H.includes(o)&&!EMO_L.includes(o)&&!fr.includes(o));
-    const G=[];if(fr.length)G.push(['чаще всего',fr]);
-    G.push(['непростые',EMO_H.filter(o=>!fr.includes(o))],['приятные',EMO_L.filter(o=>!fr.includes(o)).concat(other),'<button class="chip add" data-a="own">＋ своё</button>']);
+    const G=[];
+    if(f.warm)G.push(['приятные',EMO_L.concat(other),'<button class="chip add" data-a="own">＋ своё</button>'],['непростые',EMO_H]);
+    else{if(fr.length)G.push(['чаще всего',fr]);G.push(['непростые',EMO_H.filter(o=>!fr.includes(o))],['приятные',EMO_L.filter(o=>!fr.includes(o)).concat(other),'<button class="chip add" data-a="own">＋ своё</button>'])}
     return`<div class="emo" data-m="${k}">${G.filter((g,i)=>g[1].length||g[2]).map((g,i)=>`<div class="${i?'lt-g':''}"><div class="eg">${g[0]}</div><div class="opts">${g[1].map(chip).join('')}${g[2]||''}</div></div>`).join('')}</div>`;
   }
   const opts=(f.opts||[]).slice();sel.forEach(o=>{if(!opts.includes(o))opts.push(o)});

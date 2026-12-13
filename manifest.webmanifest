@@ -1,0 +1,15 @@
+{
+ "name": "Состояние",
+ "short_name": "Состояние",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fff4ec",
+ "theme_color": "#2c1a50",
+ "lang": "ru",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

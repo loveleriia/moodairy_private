@@ -544,7 +544,15 @@ const S={tab:'home',hw:null,rk:'week',rf:'',rt:'',sheet:null,dirty:false};
 const addD=(k,n)=>{const d=fromKey(k);d.setDate(d.getDate()+n);return dk(d)};
 function setWeek(d){S.rk='week';S.rf=dk(monday(d));S.rt=addD(S.rf,6)}
 function setMonth(y,mo){S.rk='month';S.rf=dk(new Date(y,mo,1));S.rt=dk(new Date(y,mo+1,0))}
-setWeek(new Date());
+/* последний выбранный период хранится в D.range: готовые варианты — относительно сегодня, свои даты — как есть */
+function applyRange(){const r=D.range,now=new Date(),td=dk(now);
+  if(r&&r.k==='pw')return setWeek(new Date(now.getFullYear(),now.getMonth(),now.getDate()-7));
+  if(r&&r.k==='tm')return setMonth(now.getFullYear(),now.getMonth());
+  if(r&&r.k==='lm')return setMonth(now.getFullYear(),now.getMonth()-1);
+  if(r&&r.k==='custom'&&r.f&&r.t){S.rk='custom';S.rf=r.f;S.rt=r.open&&r.t<td?td:r.t;return}
+  setWeek(now)}
+function keepRange(r){D.range=r;save()}
+applyRange();
 const tpl=id=>D.templates.find(t=>t.id===id);
 const shown=()=>D.templates.filter(t=>!t.hidden);
 const col=t=>PAL[t&&t.color!=null?t.color:0]||PAL[0];
@@ -1030,10 +1038,10 @@ document.addEventListener('click',ev=>{
   if(S.sheet&&S.sheet.type==='entry'&&['day','sc','tg','ch','sw','own'].includes(a))queueDraft();
   switch(a){
   case'tab':if(S.tab===id){scrollTo({top:0,behavior:RM()?'auto':'smooth'});return}S.tab=id;S.anim='fade';scrollTo(0,0);return render();
-  case'open':S.tab='diary';S.hw=id;setWeek(new Date());S.anim='fade';scrollTo(0,0);return render();
+  case'open':S.tab='diary';S.hw=id;applyRange();S.anim='fade';scrollTo(0,0);return render();
   case'jday':{const d=el.dataset.d,n=D.entries.some(x=>x.hw===id&&x.date===d);
     if(!n)return openSheet({type:'entry',hw:id,date:d});
-    S.tab='diary';S.hw=id;setWeek(fromKey(d));S.anim='fade';scrollTo(0,0);render();
+    S.tab='diary';S.hw=id;applyRange();if(d<S.rf||d>S.rt)setWeek(fromKey(d));S.anim='fade';scrollTo(0,0);render();
     const sec=document.getElementById('d-'+d);if(sec)setTimeout(()=>{sec.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});sec.classList.add('flash')},120);return}
   case'add':{const t=tpl(id);if(!t)return;
     if(!t.fields.length){const ex=D.entries.find(x=>x.hw===id&&x.date===today);
@@ -1069,9 +1077,9 @@ document.addEventListener('click',ev=>{
   case'rcopen':el.classList.toggle('open');$('.cust').classList.toggle('open');return;
   case'vis':{const t=tpl(id);if(!t)return;t.hidden=!t.hidden;save();toast(t.hidden?'Дневник скрыт':'Дневник снова виден');return render()}
   case'rsel':{const now=new Date();if(id==='tw')setWeek(now);else if(id==='pw')setWeek(new Date(now.getFullYear(),now.getMonth(),now.getDate()-7));else if(id==='tm')setMonth(now.getFullYear(),now.getMonth());else setMonth(now.getFullYear(),now.getMonth()-1);
-    closeOv();S.anim='sw';if(S.tab==='diary')scrollTo(0,0);return render()}
+    keepRange({k:id});closeOv();S.anim='sw';if(S.tab==='diary')scrollTo(0,0);return render()}
   case'rcustom':{let f=$('#rf').value,t2=$('#rt').value;if(!f||!t2){shake($('.cr'));return toast('Выбери обе даты')}if(f>t2)[f,t2]=[t2,f];
-    S.rk='custom';S.rf=f;S.rt=t2;closeOv();S.anim='sw';if(S.tab==='diary')scrollTo(0,0);return render()}
+    S.rk='custom';S.rf=f;S.rt=t2;keepRange({k:'custom',f,t:t2,open:t2>=today});closeOv();S.anim='sw';if(S.tab==='diary')scrollTo(0,0);return render()}
   case'copym':{const V=shown();if(!V.length)return toast('Нет видимых дневников');if(!tpl(S.hw)||tpl(S.hw).hidden)S.hw=V[0].id;$('#layer').innerHTML=copySheet();return}
   case'imone':case'imall':makeImages(a==='imall');return;
   case'shpick':$('#layer').innerHTML=shPickSheet();return;

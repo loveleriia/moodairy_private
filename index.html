@@ -14,10 +14,10 @@
 <title>Состояние</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=5" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap">
 <style>
@@ -534,8 +534,19 @@ function load(){
   DEF.forEach(d=>{if(!p.seeded.includes(d.id)){if(!p.templates.some(t=>t.id===d.id||(t.name||'').trim().toLowerCase()===d.name.toLowerCase()))p.templates.push(clone(d));p.seeded.push(d.id)}});
   p.v=3;if(!p.theme)p.theme='auto';return p;
 }
-let D=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(x){toast('Не получилось сохранить: память браузера заполнена')}}
+let tt,D=load(),saved=JSON.stringify(D);
+function save(){
+  try{
+    const next=JSON.stringify(D);
+    localStorage.setItem(KEY,next);
+    saved=next;
+    return true;
+  }catch(x){
+    D=JSON.parse(saved);
+    toast('Не удалось сохранить. Проверь доступ к хранилищу и свободное место.');
+    return false;
+  }
+}
 save();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
 
@@ -616,9 +627,17 @@ const DRK='homework_draft';
 function getDraft(){try{return JSON.parse(localStorage.getItem(DRK)||'null')}catch(x){return null}}
 function clearDraft(){clearTimeout(dq);try{localStorage.removeItem(DRK)}catch(x){}}
 let dq;function queueDraft(){clearTimeout(dq);dq=setTimeout(saveDraft,400)}
+function hasEntryValue(t,v){
+  const onlyTime=t.fields.every(f=>f.type==='time');
+  return t.fields.some(f=>(onlyTime||f.type!=='time')&&fl(v[f.k]));
+}
 function saveDraft(){
   const sh=S.sheet;if(!sh||sh.type!=='entry'||!S.dirty)return;const t=tpl(sh.hw);if(!t||!$('#layer .lb'))return;
-  const v=readVals(t);if(!t.fields.some(f=>f.type!=='time'&&fl(v[f.k])))return;
+  const v=readVals(t);if(!hasEntryValue(t,v)){
+    const dr=getDraft();
+    if(dr&&dr.hw===sh.hw&&dr.id===(sh.id||null))clearDraft();
+    return;
+  }
   try{localStorage.setItem(DRK,JSON.stringify({hw:sh.hw,id:sh.id||null,date:($('#ed')&&$('#ed').value)||sh.date,v,at:Date.now()}))}catch(x){}
 }
 
@@ -969,7 +988,7 @@ function applyTheme(){
   const dark=D.theme==='dark'||(D.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.content=dark?'#0e0916':'#fff4ec'});
 }
-let tt;function toast(m,undo){const o=$('.toast');if(o)o.remove();clearTimeout(tt);const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;
+function toast(m,undo){const o=$('.toast');if(o)o.remove();clearTimeout(tt);const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;
   if(undo){const b=document.createElement('button');b.textContent='Вернуть';b.onclick=()=>{clearTimeout(tt);t.remove();undo()};t.appendChild(b)}
   document.body.appendChild(t);tt=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),200)},undo?6000:2200)}
 
@@ -1008,7 +1027,7 @@ function importData(txt){
   p.templates.forEach(t=>{if(t&&t.id&&t.name&&!tpl(t.id)){D.templates.push(migrateTpl(t,D.templates.length));tn++}});
   const ids=new Set(D.entries.map(x=>x.id));
   p.entries.forEach(x=>{if(x&&x.id&&x.hw&&x.date&&x.v&&typeof x.v==='object'&&!ids.has(x.id)){D.entries.push(x);ids.add(x.id);en++}});
-  save();toast(`Добавлено: ${en} ${plural(en,P_ENT)}${tn?`, ${tn} ${plural(tn,['задание','задания','заданий'])}`:''}`);return true;
+  if(!save())return;toast(`Добавлено: ${en} ${plural(en,P_ENT)}${tn?`, ${tn} ${plural(tn,['задание','задания','заданий'])}`:''}`);return true;
 }
 
 /* ---------- события ---------- */
@@ -1045,8 +1064,8 @@ document.addEventListener('click',ev=>{
     const sec=document.getElementById('d-'+d);if(sec)setTimeout(()=>{sec.scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});sec.classList.add('flash')},120);return}
   case'add':{const t=tpl(id);if(!t)return;
     if(!t.fields.length){const ex=D.entries.find(x=>x.hw===id&&x.date===today);
-      if(ex&&S.tab==='home'){D.entries=D.entries.filter(x=>x!==ex);save();toast('Отметка снята');return render()}
-      D.entries.push({id:uid(),hw:id,date:today,ts:Date.now(),v:{}});save();toast('Отмечено 🤍');return render()}
+      if(ex&&S.tab==='home'){D.entries=D.entries.filter(x=>x!==ex);if(!save())return;toast('Отметка снята');return render()}
+      D.entries.push({id:uid(),hw:id,date:today,ts:Date.now(),v:{}});if(!save())return;toast('Отмечено 🤍');return render()}
     return openSheet({type:'entry',hw:id,date:today})}
   case'edit':{const x=D.entries.find(q=>q.id===id);if(!x||!tpl(x.hw))return;return openSheet({type:'entry',hw:x.hw,date:x.date,id})}
   case'close':if(S.dirty&&!confirm('Закрыть без сохранения?'))return;return closeSheet();
@@ -1059,14 +1078,14 @@ document.addEventListener('click',ev=>{
   case'sw':el.classList.toggle('on');el.querySelector('span').textContent=el.classList.contains('on')?'Да':'Нет';S.dirty=true;return;
   case'own':{const n=(prompt('Какое чувство?')||'').trim().slice(0,40);if(!n)return;const b=document.createElement('button');b.className='chip on';b.dataset.a='tg';b.dataset.v=n;b.textContent=n;el.before(b);S.dirty=true;emoBadges(b);return}
   case'saveent':{const sh=S.sheet,t=tpl(sh.hw),v=readVals(t),date=($('#ed')&&$('#ed').value)||sh.date;
-    if(t.fields.length&&!t.fields.some(f=>f.type!=='time'&&fl(v[f.k]))){shake($('#layer .f'));return toast('Заполни хотя бы одно поле')}
+    if(!hasEntryValue(t,v)){shake($('#layer .f'));return toast('Заполни хотя бы одно поле')}
     if(sh.id){const x=D.entries.find(q=>q.id===sh.id);x.v=Object.assign({},x.v,v);x.date=date}
     else{const nid=uid();D.entries.push({id:nid,hw:sh.hw,date,ts:Date.now(),v});S.pop={hw:sh.hw,date};S.popId=nid}
-    save();if(S.tab==='diary'){S.hw=sh.hw;if(date<S.rf||date>S.rt)setWeek(fromKey(date))}
+    if(!save()){S.pop=S.popId=null;return}if(S.tab==='diary'){S.hw=sh.hw;if(date<S.rf||date>S.rt)setWeek(fromKey(date))}
     toast(sh.id?'Изменения сохранены':'Записано 🤍');return closeSheet()}
   case'delent':{const x=D.entries.find(q=>q.id===S.sheet.id),i=D.entries.indexOf(x);if(!x)return closeSheet();
-    D.entries.splice(i,1);save();closeSheet();
-    toast('Запись удалена',()=>{if(!D.entries.some(q=>q.id===x.id)){D.entries.splice(Math.min(i,D.entries.length),0,x);save()}if(!S.sheet)render();toast('Запись вернулась')});return}
+    D.entries.splice(i,1);if(!save())return;closeSheet();
+    toast('Запись удалена',()=>{if(!D.entries.some(q=>q.id===x.id)){D.entries.splice(Math.min(i,D.entries.length),0,x);if(!save())return}if(!S.sheet)render();toast('Запись вернулась')});return}
   case'drfresh':{const sh=S.sheet,x=sh.id&&D.entries.find(q=>q.id===sh.id);clearDraft();delete sh.rest;sh.date=x?x.date:today;S.dirty=false;return drawSheet()}
   case'hw':if(S.hw===id)return;S.hw=id;S.anim='sw';return render();
   case'jump':{const el2=document.getElementById('d-'+id);if(el2)el2.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -1075,7 +1094,7 @@ document.addEventListener('click',ev=>{
   case'ovl':if(ev.target===el)closeOv();return;
   case'ovx':closeOv();return;
   case'rcopen':el.classList.toggle('open');$('.cust').classList.toggle('open');return;
-  case'vis':{const t=tpl(id);if(!t)return;t.hidden=!t.hidden;save();toast(t.hidden?'Дневник скрыт':'Дневник снова виден');return render()}
+  case'vis':{const t=tpl(id);if(!t)return;t.hidden=!t.hidden;if(!save())return;toast(t.hidden?'Дневник скрыт':'Дневник снова виден');return render()}
   case'rsel':{const now=new Date();if(id==='tw')setWeek(now);else if(id==='pw')setWeek(new Date(now.getFullYear(),now.getMonth(),now.getDate()-7));else if(id==='tm')setMonth(now.getFullYear(),now.getMonth());else setMonth(now.getFullYear(),now.getMonth()-1);
     keepRange({k:id});closeOv();S.anim='sw';if(S.tab==='diary')scrollTo(0,0);return render()}
   case'rcustom':{let f=$('#rf').value,t2=$('#rt').value;if(!f||!t2){shake($('.cr'));return toast('Выбери обе даты')}if(f>t2)[f,t2]=[t2,f];
@@ -1111,11 +1130,11 @@ document.addEventListener('click',ev=>{
     if(fields.some(f=>(f.type==='multi'||f.type==='choice')&&!f.opts.length))return toast('Добавь варианты через запятую');
     const t={id:d.id||'t'+uid(),name:d.name.trim(),emoji:String(d.emoji).trim()||'✨',color:d.color,fields};if(old&&old.hidden)t.hidden=true;
     if(old)D.templates[D.templates.indexOf(old)]=t;else D.templates.push(t);
-    save();toast(old?'Задание обновлено':'Задание добавлено');return closeSheet()}
+    if(!save())return;toast(old?'Задание обновлено':'Задание добавлено');return closeSheet()}
   case'deltpl':{const d=S.sheet.draft,n=ofHw(d.id).length;
     if(!el.classList.contains('sure')){el.classList.add('sure');el.textContent=n?`Удалить вместе с ${n} ${plural(n,['записью','записями','записями'])}?`:'Нажми ещё раз, чтобы удалить';return}
-    D.templates=D.templates.filter(q=>q.id!==d.id);D.entries=D.entries.filter(x=>x.hw!==d.id);save();toast('Задание удалено');return closeSheet()}
-  case'theme':D.theme=id;save();applyTheme();return render();
+    D.templates=D.templates.filter(q=>q.id!==d.id);D.entries=D.entries.filter(x=>x.hw!==d.id);if(!save())return;toast('Задание удалено');return closeSheet()}
+  case'theme':D.theme=id;if(!save())return;applyTheme();return render();
   case'dl':return downloadData();
   case'cpjson':return copyText(exportJSON());
   case'cptxt':return copyText(allText());
